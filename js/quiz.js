@@ -4,7 +4,7 @@
   // ---------------------------------------------------------------
   // 1. Paste your Google Apps Script web app URL here (see SETUP.md).
   // ---------------------------------------------------------------
-  const SHEET_URL = "https://script.google.com/macros/s/AKfycbwQgj7iKHZ1VYfp30AW2SQZBVMshdQqc631EIJXtHKdaGwng8tQJfEWxI1s8Z4sPWlB/exec";
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbxYj_NOSgQ80chy-D47B2NnhhgDisKvjWfTKXQqMWu-7cL1RXC72pV4wu08YjLpZ1cO/exec";
 
   // ---------------------------------------------------------------
   // 2. Multiple choice.
