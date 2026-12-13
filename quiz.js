@@ -4,7 +4,7 @@
   // ---------------------------------------------------------------
   // 1. Paste your Google Apps Script web app URL here (see SETUP.md).
   // ---------------------------------------------------------------
-  const SHEET_URL = "https://script.google.com/macros/s/AKfycbxYj_NOSgQ80chy-D47B2NnhhgDisKvjWfTKXQqMWu-7cL1RXC72pV4wu08YjLpZ1cO/exec";
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbwQgj7iKHZ1VYfp30AW2SQZBVMshdQqc631EIJXtHKdaGwng8tQJfEWxI1s8Z4sPWlB/exec";
 
   // ---------------------------------------------------------------
   // 2. Multiple choice.
@@ -362,23 +362,9 @@
     return row;
   }
 
-  function showResults(score, shortScores) {
-    MCQ.forEach(function (q, qIndex) {
-      const labels = document.querySelectorAll("#mcq-" + qIndex + " .choice");
-      q.answers.forEach(function (a) { labels[a].classList.add("correct"); });
-      getChoices(qIndex).forEach(function (picked) {
-        if (!q.answers.includes(picked)) labels[picked].classList.add("wrong");
-      });
-    });
-
-    SHORT_ANSWER.forEach(function (q, i) {
-      const feedback = document.getElementById("short-feedback-" + i);
-      const earned = shortScores[i];
-      feedback.textContent = "Answer: " + q.answerText + "  (+" + fmt(earned) + " of " + q.points + ")";
-      feedback.className = "short-feedback " + (earned === q.points ? "full" : earned > 0 ? "partial" : "none");
-      feedback.hidden = false;
-    });
-
+  // Shows only the total score. Which answers were right stays secret,
+  // so guests can't pass the answers around.
+  function showResults(score) {
     form.querySelectorAll("input, textarea").forEach(function (el) { el.disabled = true; });
     form.classList.add("submitted");
     submitBtn.hidden = true;
@@ -428,7 +414,7 @@
 
     try {
       await sendToSheet(buildRow(score, shortScores));
-      showResults(score, shortScores);
+      showResults(score);
     } catch (err) {
       console.error(err);
       formError.textContent = "Hmm, that didn't go through. Check your connection and try again!";
